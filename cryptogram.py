@@ -13,7 +13,7 @@ def cryptogram(chosen):
             final_alpha = dict(zip(alphabets, shuffled))
             break
     for ch in crypt:
-        if ch.isalpha():
+        if ch in final_alpha:
             phrase.append(final_alpha[ch])
         else:
             phrase.append(ch)
