@@ -1,8 +1,11 @@
-import random
+
 import sys
+import anagram
+import cryptogram
 
 choice = int(input("""Enter type of puzzle:
     1) Anagram
+    2) Cryptogram
     0) Quit
 Type: """))
 
@@ -12,20 +15,8 @@ if choice == 0:
 
 # Anagram
 if choice == 1:
-    anagram = "baba"
-    anagram = anagram.upper()
-    phrase = []
-    for part in anagram.split():
-        word = []
-        if part.isalpha():
-            for ch in part:
-                word.append(ch)
-            og_word = list(word)
-            while True:
-                random.shuffle(word)
-                matches = [x == y for x, y in zip(og_word, word)]
-                if not any(matches):
-                    break
-            final = "".join(word)
-            phrase.append(final)
-    print(" ".join(phrase))
+    print(anagram.anagram("hailo"))
+
+# Cryptogram
+if choice == 2:
+    print(cryptogram.cryptogram("Fear is the mind-killer, always."))
