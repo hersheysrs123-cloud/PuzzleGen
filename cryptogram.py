@@ -1,9 +1,9 @@
 import random
 import string
 
-def cryptogram(quotes):
+def cryptogram(crypt):
+    crypt = crypt.upper()
     author = "Francis Bacon"
-    crypt = random.choice(quotes).upper()
     alphabets = string.ascii_uppercase
     shuffled = list(alphabets)
     phrase = []
@@ -19,4 +19,4 @@ def cryptogram(quotes):
         else:
             phrase.append(ch)
     final = "".join(phrase)
-    return final, author
+    return final, author, crypt

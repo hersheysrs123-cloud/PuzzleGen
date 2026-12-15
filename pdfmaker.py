@@ -1,0 +1,46 @@
+from fpdf import FPDF
+import textwrap
+
+def create_pdf():
+    pdf = FPDF(unit="in", format="Letter")
+    pdf.set_margins(0.75, 0.75, 0.75)
+    pdf.set_auto_page_break(True, margin=0.75)
+    pdf.set_font("Courier", size=14)
+    return pdf
+
+def draw_pdf(puzzle_type, quote, author, pdf, num):
+    pdf.add_page()
+    if puzzle_type == "cryptogram":
+        lines = textwrap.wrap(quote, width=28)
+        pdf.set_font_size(20)
+        pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {num}", new_x="LMARGIN", new_y="NEXT", align="L")
+        pdf.set_font_size(14)
+        pdf.ln(0.2)
+        for line in lines:
+            top = ""
+            bottom = ""
+            for ch in line:
+                top += ch + " "
+                if ch.isalpha():
+                    bottom += "_ "
+                elif ch.isspace():
+                    bottom += "  "
+                else:
+                    bottom += ch + " "
+            pdf.multi_cell(w=0, h=0.3, text=top, new_x="LMARGIN", new_y="NEXT", align="L")
+            pdf.multi_cell(w=0, h=0.3, text=bottom, new_x="LMARGIN", new_y="NEXT", align="L")
+            pdf.ln(0.1)
+        pdf.ln(0.1)
+        pdf.multi_cell(w=0, h=0.3, text=f"- {author}", new_x="LMARGIN", new_y="NEXT", align="L")
+
+def write_answers(pdf, answers):
+    pdf.add_page()
+    pdf.set_font_size(20)
+    pdf.multi_cell(w=0, h=0.3, text="Answers", new_x="LMARGIN", new_y="NEXT", align="L")
+    pdf.set_font_size(14)
+    pdf.ln(0.2)
+    for i in range(len(answers)):
+        pdf.multi_cell(w=0, h=0.3, text=f"{i + 1}: {answers[i]}", new_x="LMARGIN", new_y="NEXT", align="L")
+        pdf.ln(0.1)
+    pdf.ln(0.5)
+    pdf.multi_cell(w=0, h=0.3, text="----- Made by Harshith RS -----", new_x="LMARGIN", new_y="NEXT", align="C")

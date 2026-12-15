@@ -1,5 +1,7 @@
 
 import sys
+import pdfmaker
+import random
 import anagram
 import cryptogram
 
@@ -27,8 +29,17 @@ while True:
 
     # Cryptogram
     elif choice == 2:
-        crypted, author = cryptogram.cryptogram(quotes)
-        print(f"{crypted} — {author}")
+        num = int(input("Enter number of puzzles: "))
+        crypt_list = random.sample(quotes, num)
+        pdf = pdfmaker.create_pdf()
+        answers = []
+        for i in range(num):
+            crypted, author, answer = cryptogram.cryptogram(crypt_list[i])
+            print(f"{crypted} - {author}")
+            pdfmaker.draw_pdf("cryptogram", crypted, author, pdf, (i + 1))
+            answers.append(answer)
+        pdfmaker.write_answers(pdf, answers)
+        pdf.output("test.pdf")
 
     else:
         print("Hey! Enter 0, 1, or 2!")
