@@ -22,4 +22,4 @@ def anagram(chosen):
             final = "".join(word)
             phrase.append(final)
     final_phrase = " ".join(phrase)
-    return final_phrase
+    return final_phrase, chosen
