@@ -2,60 +2,38 @@
 import sys
 import pdfmaker
 import random
-import anagram
-import cryptogram
+import re
 
 with open("quotes.txt", "r", encoding="utf-8") as f:
     quotes = f.read().splitlines()
 with open("words.txt", "r", encoding="utf-8") as f:
     words = f.read().splitlines()
 
-while True:
-    try:
-        choice = int(input("""Enter type of puzzle:
-            1) Anagram
-            2) Cryptogram
-            0) Quit
-        Type: """))
-        break
-    except ValueError:
-        print("ayo bro! i said 0, 1, or 2, no alphabets or funny lookin characters!")
-        continue
+types = input("""Enter Puzzle Types and Count:
+A) Anagrams
+B) Cryptograms
+0) Exit
+Example: A4B10
+Types: """)
+types = types.upper()
+result = re.findall(r"[a-zA-Z]+|\d+", types)
+print(result)
+order = [i for i in result if i.isalpha()]
+num_o = [int(j) for j in result if not j.isalpha()]
+print(order)
+
+puzzles_page = 7
+puzzle_types = {"A": pdfmaker.draw_anagram_pdf, "B": pdfmaker.draw_cryptogram_pdf}
 
 # Quit
-if choice == 0:
+if types == "0":
     sys.exit()
 
-# Anagram
-elif choice == 1:
-    while True:
-        try:
-            num_a = int(input("Enter number of puzzles: "))
-            if num_a < 1:
-                print("puzzles with zero or negative puzzles these days i see")
-            else:
-                break
-        except ValueError:
-            print("AYO BRO I SAID ONLY NUMBERS")
+pdf = pdfmaker.create_pdf()
+for i in range(len(order)):
+    pdf.add_page()
+    pdfout, answers = puzzle_types[order[i]](num_o[i], pdf)
+pdfmaker.write_answers(pdf, answers)
+pdfout.output("test.pdf")
 
-    pdf = pdfmaker.draw_anagram_pdf(num_a)
-    pdf.output("test.pdf")
-
-# Cryptogram
-elif choice == 2:
-    while True:
-        try:
-            num_c = int(input("Enter number of puzzles: "))
-            if num_c < 1:
-                print("puzzles with zero or negative puzzles these days i see")
-            else:
-                break
-        except ValueError:
-            print("AYO BRO I SAID ONLY NUMBERS")
-    pdf = pdfmaker.draw_cryptogram_pdf(num_c)
-    pdf.output("test.pdf")
-
-else:
-    print("Hey! Enter 0, 1, or 2!")
-
-print(f"PDF Generated! (One Puzzle Type)")
+print(f"PDF Generated!")
