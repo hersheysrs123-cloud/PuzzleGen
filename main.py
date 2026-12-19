@@ -52,16 +52,7 @@ elif choice == 2:
                 break
         except ValueError:
             print("AYO BRO I SAID ONLY NUMBERS")
-    crypt_list = random.sample(quotes, num_c)
-    instructions = "Try to find out the phrase by deciphering a secret key!"
-    puzzle_type = "Cryptograms"
-    pdf = pdfmaker.create_pdf(puzzle_type, instructions)
-    answers_c = []
-    for i in range(num_c):
-        crypted, author, answer = cryptogram.cryptogram(crypt_list[i])
-        pdfmaker.draw_cryptogram_pdf(crypted, author, pdf, (i + 1))
-        answers_c.append(answer)
-    pdfmaker.write_answers(pdf, answers_c)
+    pdf = pdfmaker.draw_cryptogram_pdf(num_c)
     pdf.output("test.pdf")
 
 else:

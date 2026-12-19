@@ -2,6 +2,7 @@ from fpdf import FPDF
 import textwrap
 import random
 import anagram
+import cryptogram
 
 
 with open("quotes.txt", "r", encoding="utf-8") as f:
@@ -23,29 +24,54 @@ def create_pdf(puzzle_type, instructions):
     pdf.multi_cell(w=0, h=0.3, text=instructions, new_x="LMARGIN", new_y="NEXT", align="C")
     return pdf
 
-def draw_cryptogram_pdf(quote, author, pdf, num):
-    pdf.add_page()
-    lines = textwrap.wrap(quote, width=24)
-    pdf.set_font_size(22)
-    pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {num}", new_x="LMARGIN", new_y="NEXT", align="L")
-    pdf.set_font_size(16)
-    pdf.ln(0.2)
-    for line in lines:
-        top = ""
-        bottom = ""
-        for ch in line:
-            top += ch + " "
-            if ch.isalpha():
-                bottom += "_ "
-            elif ch.isspace():
-                bottom += "  "
-            else:
-                bottom += ch + " "
-        pdf.multi_cell(w=0, h=0.3, text=top, new_x="LMARGIN", new_y="NEXT", align="L")
-        pdf.multi_cell(w=0, h=0.3, text=bottom, new_x="LMARGIN", new_y="NEXT", align="L")
+def draw_cryptogram_pdf(num):
+    crypt_list = random.sample(quotes, num)
+    instructions = "Try to find out the phrase by deciphering a secret key!"
+    puzzle_type = "Cryptograms"
+    pdf = create_pdf(puzzle_type, instructions)
+    answers_c = []
+
+    for i in range(num):
+        pdf.add_page()
+        crypted, author, answer = cryptogram.cryptogram(crypt_list[i])
+        answers_c.append(answer)
+        lines = textwrap.wrap(crypted, width=24)
+        pdf.set_font_size(22)
+        pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="L")
+        pdf.set_font_size(16)
+        pdf.ln(0.2)
+        for line in lines:
+            top = ""
+            bottom = ""
+            for ch in line:
+                top += ch + " "
+                if ch.isalpha():
+                    bottom += "_ "
+                elif ch.isspace():
+                    bottom += "  "
+                else:
+                    bottom += ch + " "
+            pdf.multi_cell(w=0, h=0.3, text=top, new_x="LMARGIN", new_y="NEXT", align="L")
+            pdf.multi_cell(w=0, h=0.3, text=bottom, new_x="LMARGIN", new_y="NEXT", align="L")
+            pdf.ln(0.1)
         pdf.ln(0.1)
-    pdf.ln(0.1)
-    pdf.multi_cell(w=0, h=0.3, text=f"- {author}", new_x="LMARGIN", new_y="NEXT", align="L")
+        pdf.multi_cell(w=0, h=0.3, text=f"- {author}", new_x="LMARGIN", new_y="NEXT", align="L")
+
+    write_answers(pdf, answers_c)
+
+    return pdf
+
+    crypt_list = random.sample(quotes, num_c)
+    instructions = "Try to find out the phrase by deciphering a secret key!"
+    puzzle_type = "Cryptograms"
+    pdf = pdfmaker.create_pdf(puzzle_type, instructions)
+    answers_c = []
+    for i in range(num_c):
+        crypted, author, answer = cryptogram.cryptogram(crypt_list[i])
+        pdfmaker.draw_cryptogram_pdf(crypted, author, pdf, (i + 1))
+        answers_c.append(answer)
+    pdfmaker.write_answers(pdf, answers_c)
+    pdf.output("test.pdf")
 
 def draw_anagram_pdf(num):
     puzzles_page = 7
