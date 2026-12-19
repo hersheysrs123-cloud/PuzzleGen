@@ -19,22 +19,30 @@ def create_pdf():
     pdf.set_font("Courier", size=16)
     return pdf
 
-def draw_cryptogram_pdf(num, pdf):
+def draw_cryptogram_pdf(num, pdf, part):
     crypt_list = random.sample(quotes, num)
     instructions = "Try to find out the phrase by deciphering a secret key!"
     puzzle_type = "Cryptograms"
     pdf.set_font_size(42)
     pdf.multi_cell(w=0, h=0.3, text=puzzle_type, new_x="LMARGIN", new_y="NEXT", align="C")
     pdf.set_font_size(16)
-    pdf.ln(0.5) 
+    pdf.ln(0.2) 
     pdf.multi_cell(w=0, h=0.3, text=instructions, new_x="LMARGIN", new_y="NEXT", align="C")
+    pdf.ln(0.5)
     answers_c = []
 
     for i in range(num):
-        pdf.add_page()
         crypted, author, answer = cryptogram.cryptogram(crypt_list[i])
         answers_c.append(answer)
         lines = textwrap.wrap(crypted, width=24)
+
+        space_left = pdf.h - 0.75 - pdf.get_y()
+        needed = 1.4 + len(lines) * 0.7
+        if space_left < needed:
+            pdf.add_page()
+        elif i != 0:
+            pdf.ln(0.5)
+
         pdf.set_font_size(22)
         pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="L")
         pdf.set_font_size(16)
@@ -56,20 +64,19 @@ def draw_cryptogram_pdf(num, pdf):
         pdf.ln(0.1)
         pdf.multi_cell(w=0, h=0.3, text=f"- {author}", new_x="LMARGIN", new_y="NEXT", align="L")
 
-    answers["Cryptogram"] = answers_c
+    answers[f"{part} - Cryptogram"] = answers_c
     return pdf, answers
 
 
-def draw_anagram_pdf(num, pdf):
-    puzzles_page = 7
-    instructions = "Unshuffle the shuffled words and view the answer key at the last page to check your answers!"
+def draw_anagram_pdf(num, pdf, part):
+    instructions = "Unshuffle each word and view the answer key at the last page to check your answers!"
     puzzle_type = "Anagrams"
     pdf.set_font_size(42)
     pdf.multi_cell(w=0, h=0.3, text=puzzle_type, new_x="LMARGIN", new_y="NEXT", align="C")
     pdf.set_font_size(16)
-    pdf.ln(0.5) 
+    pdf.ln(0.2) 
     pdf.multi_cell(w=0, h=0.3, text=instructions, new_x="LMARGIN", new_y="NEXT", align="C")
-    pdf.add_page()
+    pdf.ln(0.5)
     anagrams = random.sample(words, num)
     answers_a = []
 
@@ -91,28 +98,27 @@ def draw_anagram_pdf(num, pdf):
             pdf.ln(0.1)
         pdf.ln(0.1)
 
-        puzzles_page -= 1
-        if puzzles_page < 1:
-            puzzles_page = 7
-            pdf.add_page()
         answers_a.append(answer)
 
-    answers["Anagram"] = answers_a
+    answers[f"{part} - Anagram"] = answers_a
     return pdf, answers
 
 def write_answers(pdf, answers):
     pdf.add_page()
     pdf.set_font_size(42)
     pdf.multi_cell(w=0, h=0.3, text="Answers", new_x="LMARGIN", new_y="NEXT", align="C")
-    
+    pdf.ln(0.5)
+
     for puzzle, key in answers.items():
-        pdf.add_page()
         pdf.set_font_size(28)
         pdf.multi_cell(w=0, h=0.3, text=f"{puzzle} Answers", new_x="LMARGIN", new_y="NEXT", align="L")
         pdf.set_font_size(16)
         pdf.ln(0.5)
         for i in range(len(key)):
-            pdf.multi_cell(w=0, h=0.3, text=f"{i + 1}: {key[i]}", new_x="LMARGIN", new_y="NEXT", align="L")
+            with pdf.unbreakable() as doc:
+                doc.multi_cell(w=0, h=0.3, text=f"{i + 1}: {key[i]}", new_x="LMARGIN", new_y="NEXT", align="L")
             pdf.ln(0.2)
+        pdf.add_page()
+
     pdf.ln(0.5)
     pdf.multi_cell(w=0, h=0.3, text="----- Made by Harshith RS -----", new_x="LMARGIN", new_y="NEXT", align="C")

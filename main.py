@@ -22,18 +22,20 @@ order = [i for i in result if i.isalpha()]
 num_o = [int(j) for j in result if not j.isalpha()]
 print(order)
 
-puzzles_page = 7
 puzzle_types = {"A": pdfmaker.draw_anagram_pdf, "B": pdfmaker.draw_cryptogram_pdf}
 
 # Quit
 if types == "0":
     sys.exit()
 
-pdf = pdfmaker.create_pdf()
-for i in range(len(order)):
-    pdf.add_page()
-    pdfout, answers = puzzle_types[order[i]](num_o[i], pdf)
-pdfmaker.write_answers(pdf, answers)
-pdfout.output("test.pdf")
+elif order and num_o:
+    pdf = pdfmaker.create_pdf()
+    for i in range(len(order)):
+        pdf.add_page()
+        pdfout, answers = puzzle_types[order[i]](num_o[i], pdf, i + 1)
+    pdfmaker.write_answers(pdf, answers)
+    pdfout.output("test.pdf")
+    print(f"PDF Generated!")
 
-print(f"PDF Generated!")
+else:
+    print("Enter a letter AND a number you idiot")
