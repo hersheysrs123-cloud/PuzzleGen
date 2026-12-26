@@ -9,7 +9,7 @@ with open("quotes.txt", "r", encoding="utf-8") as f:
 with open("words.txt", "r", encoding="utf-8") as f:
     words = f.read().splitlines()
 
-quote_count = 419
+quote_count = 421
 word_count = 50
 
 limits = f"""Puzzle Limits:
@@ -53,6 +53,7 @@ while True:
             pdfmaker.write_answers(pdf, answers)
             pdfout.output("test.pdf")
             print(f"PDF Generated!")
+            print("Thanks for using the Puzzle Generator!")
             break
             
         else:
