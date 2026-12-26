@@ -1,27 +1,36 @@
 import random
+import re
 
-with open("bacon.txt", "r", encoding="utf-8") as f:
+with open("book.txt", "r", encoding="utf-8") as f:
     text = f.read()
-print(len(text))
-start = text.find("*** START OF THE PROJECT GUTENBERG EBOOK THE ESSAYS OR COUNSELS, CIVIL AND MORAL ***")
-end = text.find("*** END OF THE PROJECT GUTENBERG EBOOK THE ESSAYS OR COUNSELS, CIVIL AND MORAL ***")
+print(f"Initial Length: {len(text)}")
+start = text.find("""1.--What we term virtue is often but a mass of various actions and
+divers interests, which fortune, or our own industry, manage to arrange;
+and it is not always from valour or from chastity that men are brave,
+and women chaste.""")
+end = text.find("THE FIRST SUPPLEMENT")
 text = text[start:end]
-print(len(text))
-text = text.replace("\n", " ")
-sentences = text.split(". ")
-print(len(sentences))
-final = []
-banned = ('he', 'she', 'his', 'her', 'hers', 'him', 'they', 'them', 'their', 'et', 'est', 'non', 'qui', 'quod', 'quae', 'sed', 'nec', 'ut')
+print(f"Final Length: {len(text)}")
+sentences = text.split("\n\n")
+print(f"Initial Quotes: {len(sentences)}")
+finalmax = []
+
 for sentence in sentences:
-    senlen = len(sentence.split())
-    if not any(quote in sentence for quote in '"“”') and 8 <= senlen <= 30 :
-        if not any(word.isupper() for word in sentence.split() if len(word) > 1):
-            words = [w.strip(".,;:!?-—_") for w in sentence.lower().split()]
-            if not any(w in words for w in banned):
-                if not sentence.startswith(("But ", "And ", "For ", "Yet ")):
-                    final.append(sentence.strip())
+    sentence = sentence.strip()
+    if re.match(r"\d+\.--", sentence):
+        sentence = sentence.replace("\n", " ").strip()
+        sentence = re.sub(r"\[.*?\]", "", sentence).strip()
+        senlen = len(sentence.split())
+        if 5 <= senlen <= 30:
+            finalmax.append(sentence.split(".--", 1)[1])
+print(f"Final Quotes: {len(finalmax)}")
+
+# for i in range(0, 5):
+    # print(finalmax[i])
+
 with open("quotes.txt", "w", encoding="utf-8") as f:
-    for s in final:
-        s = s + ".\n"
+    for s in finalmax:
+        s = s + "\n"
         f.write(s)
-print(random.sample(final, 10))
+
+# print(random.sample(finalmax, 10))

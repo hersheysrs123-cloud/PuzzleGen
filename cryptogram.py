@@ -3,7 +3,7 @@ import string
 
 def cryptogram(crypt):
     crypt = crypt.upper()
-    author = "Francis Bacon"
+    author = "La Rochefoucauld"
     alphabets = string.ascii_uppercase
     shuffled = list(alphabets)
     phrase = []
