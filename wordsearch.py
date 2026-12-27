@@ -1,7 +1,18 @@
 import random
+import string
 
 
 finalgrid = []
+totalwordlist = []
+alphabets = string.ascii_uppercase
+grid_size = 12
+num = 5
+
+with open("words.txt", "r", encoding="utf-8") as f:
+    words = f.read().splitlines()
+for i in words:
+    if len(i) <= grid_size - 3:
+        totalwordlist.append(i)
 
 def print_grid(grid):
     for row in range(len(grid)):
@@ -56,9 +67,13 @@ def can_place(grid, word, row, col, dir):
                 return False
     return True
 
-for i in range(100):
-    wordlist = ["CAT", "TOP", "MAT"]
-    finalgrid = make_grid(7)
+for i in range(1):
+    wordlist = random.sample(totalwordlist, num)
+    finalgrid = make_grid(grid_size)
     place_word(finalgrid, wordlist)
+    for r in range(grid_size):
+        for c in range(grid_size):
+            if finalgrid[r][c] == ".":
+                finalgrid[r][c] = random.choice(alphabets)
     print_grid(finalgrid)
     print()
