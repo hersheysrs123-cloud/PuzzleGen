@@ -24,6 +24,7 @@ while True:
         types = input("""Enter Puzzle Types and Count:
         A) Anagrams
         B) Cryptograms
+        C) Word Search
         0) Exit
         Example: A4B10
         Types: """)
@@ -34,7 +35,7 @@ while True:
         num_o = [int(j) for j in result if not j.isalpha()]
         # print(order)
 
-        puzzle_types = {"A": pdfmaker.draw_anagram_pdf, "B": pdfmaker.draw_cryptogram_pdf}
+        puzzle_types = {"A": pdfmaker.draw_anagram_pdf, "B": pdfmaker.draw_cryptogram_pdf, "C": pdfmaker.draw_wordsearch_pdf}
 
         # Quit
         if types == "0":

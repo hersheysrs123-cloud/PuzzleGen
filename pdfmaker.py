@@ -1,8 +1,10 @@
 from fpdf import FPDF
 import textwrap
 import random
+import string
 import anagram
 import cryptogram
+import wordsearch as ws
 
 
 with open("quotes.txt", "r", encoding="utf-8") as f:
@@ -101,6 +103,37 @@ def draw_anagram_pdf(num, pdf, part):
         answers_a.append(answer)
 
     answers[f"{part} - Anagram"] = answers_a
+    return pdf, answers
+
+def draw_wordsearch_pdf(num, pdf, part):
+    finalgrid = []
+    alphabets = string.ascii_uppercase
+    grid_size = 12
+    number = 5
+    instructions = "Unshuffle each word and view the answer key at the last page to check your answers!"
+    puzzle_type = "Word Search"
+    pdf.set_font_size(42)
+    pdf.multi_cell(w=0, h=0.3, text=puzzle_type, new_x="LMARGIN", new_y="NEXT", align="C")
+    pdf.set_font_size(16)
+    pdf.ln(0.2) 
+    pdf.multi_cell(w=0, h=0.3, text=instructions, new_x="LMARGIN", new_y="NEXT", align="C")
+    pdf.ln(0.5)
+    for i in range(num):
+        pdf.set_font_size(22)
+        pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="L")
+        pdf.set_font_size(16)
+        pdf.ln(0.2)
+        wordlist = random.sample(ws.totalwordlist, number)
+        finalgrid = ws.make_grid(grid_size)
+        ws.place_word(finalgrid, wordlist)
+        for r in range(grid_size):
+            for c in range(grid_size):
+                if finalgrid[r][c] == ".":
+                    finalgrid[r][c] = random.choice(alphabets)
+        for r in range(grid_size):
+            pdf.multi_cell(w=0, h=0.3, text=" ".join(finalgrid[r]), new_x="LMARGIN", new_y="NEXT", align="L")
+        pdf.add_page()
+    answers[f"{part} - Word Search"] = wordlist
     return pdf, answers
 
 def write_answers(pdf, answers):
