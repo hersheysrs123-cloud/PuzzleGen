@@ -110,7 +110,7 @@ def draw_wordsearch_pdf(num, pdf, part):
     alphabets = string.ascii_uppercase
     grid_size = 12
     number = 5
-    instructions = "Unshuffle each word and view the answer key at the last page to check your answers!"
+    instructions = "Find the hidden words! (Up, Down, Left, Right - Any Direction BUT Diagonal)"
     puzzle_type = "Word Search"
     pdf.set_font_size(42)
     pdf.multi_cell(w=0, h=0.3, text=puzzle_type, new_x="LMARGIN", new_y="NEXT", align="C")
@@ -118,6 +118,7 @@ def draw_wordsearch_pdf(num, pdf, part):
     pdf.ln(0.2) 
     pdf.multi_cell(w=0, h=0.3, text=instructions, new_x="LMARGIN", new_y="NEXT", align="C")
     pdf.ln(0.5)
+    pdf.add_page()
     for i in range(num):
         pdf.set_font_size(22)
         pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="L")
@@ -125,15 +126,16 @@ def draw_wordsearch_pdf(num, pdf, part):
         pdf.ln(0.2)
         wordlist = random.sample(ws.totalwordlist, number)
         finalgrid = ws.make_grid(grid_size)
-        ws.place_word(finalgrid, wordlist)
+        placed = ws.place_word(finalgrid, wordlist)
         for r in range(grid_size):
             for c in range(grid_size):
                 if finalgrid[r][c] == ".":
                     finalgrid[r][c] = random.choice(alphabets)
         for r in range(grid_size):
             pdf.multi_cell(w=0, h=0.3, text=" ".join(finalgrid[r]), new_x="LMARGIN", new_y="NEXT", align="L")
-        pdf.add_page()
-    answers[f"{part} - Word Search"] = wordlist
+        if i != num - 1:
+            pdf.add_page()
+    answers[f"{part} - Word Search"] = placed
     return pdf, answers
 
 def write_answers(pdf, answers):
