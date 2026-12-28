@@ -1,13 +1,14 @@
 import random
 import string
 
-
+# Initialisation and Declarations
 finalgrid = []
 totalwordlist = []
 alphabets = string.ascii_uppercase
 grid_size = 16
 num = 12
 
+# Open word list and shorlist words
 with open("words.txt", "r", encoding="utf-8") as f:
     words = f.read().splitlines()
 for i in words:
@@ -15,10 +16,12 @@ for i in words:
         totalwordlist.append(i)
 
 def print_grid(grid):
+    """Grid Printing Function"""
     for row in range(len(grid)):
         print(" ".join(grid[row]))
 
 def make_grid(size):
+    """Grid Creation Function"""
     grid = []
     for r in range(size):
         row = []
@@ -28,6 +31,7 @@ def make_grid(size):
     return grid
 
 def place_word(grid, words):
+    """Word Placement Funtion. Picks random direction and plaes words accordingly."""
     placed = []
     length = len(grid)
     for word in words:
@@ -68,6 +72,7 @@ def place_word(grid, words):
     return placed
 
 def can_place(grid, word, row, col, dir):
+    """Checks if a word can be placed in a spot"""
     if dir == 0 or dir == 2:
         for i in range(len(word)):
             if grid[row + i][col] != word[i] and grid[row + i][col] != ".":
@@ -78,6 +83,7 @@ def can_place(grid, word, row, col, dir):
                 return False
     return True
 
+# Debugging and Testing effectiveness of the program
 for i in range(1):
     wordlist = random.sample(totalwordlist, num)
     finalgrid = make_grid(grid_size)

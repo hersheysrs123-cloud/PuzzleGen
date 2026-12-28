@@ -23,4 +23,4 @@ python main.py
 ### AI Declaration
 #### AI *was* used in the making of this project. AI was used solely as a guide and rarely helped debugging when there were difficult bugs.
 #### All code was written by me.
-#### Gemini was used to generate 50 words for the Anagram puzzle type.
+#### AI was used to generate 50 words for the Anagram and Word Search puzzle type.
