@@ -108,8 +108,8 @@ def draw_anagram_pdf(num, pdf, part):
 def draw_wordsearch_pdf(num, pdf, part):
     finalgrid = []
     alphabets = string.ascii_uppercase
-    grid_size = 12
-    number = 5
+    grid_size = 16
+    number = 12
     instructions = "Find the hidden words! (Up, Down, Left, Right - Any Direction BUT Diagonal)"
     puzzle_type = "Word Search"
     pdf.set_font_size(42)
@@ -120,9 +120,9 @@ def draw_wordsearch_pdf(num, pdf, part):
     pdf.ln(0.5)
     pdf.add_page()
     for i in range(num):
+        pdf.set_font_size(28)
+        pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="C")
         pdf.set_font_size(22)
-        pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="L")
-        pdf.set_font_size(16)
         pdf.ln(0.2)
         wordlist = random.sample(ws.totalwordlist, number)
         finalgrid = ws.make_grid(grid_size)
@@ -131,8 +131,21 @@ def draw_wordsearch_pdf(num, pdf, part):
             for c in range(grid_size):
                 if finalgrid[r][c] == ".":
                     finalgrid[r][c] = random.choice(alphabets)
-        for r in range(grid_size):
-            pdf.multi_cell(w=0, h=0.3, text=" ".join(finalgrid[r]), new_x="LMARGIN", new_y="NEXT", align="L")
+        box = 0.4
+        start = (pdf.w - grid_size * box) / 2
+        for row in finalgrid:
+            pdf.set_x(start)
+            for c in row:
+                pdf.cell(box, box, c, align="C")
+            pdf.ln(box)
+        pdf.ln(0.5)
+        pdf.set_x(start)
+        w_start = (pdf.w - (2 * start)) / 3
+        for w in placed:
+            pdf.cell(w_start, box, w, align="C")
+            if (placed.index(w) + 1) % 3 == 0:
+                pdf.ln(0.5)
+                pdf.set_x(start)
         if i != num - 1:
             pdf.add_page()
     answers[f"{part} - Word Search"] = placed

@@ -5,8 +5,8 @@ import string
 finalgrid = []
 totalwordlist = []
 alphabets = string.ascii_uppercase
-grid_size = 12
-num = 50
+grid_size = 16
+num = 12
 
 with open("words.txt", "r", encoding="utf-8") as f:
     words = f.read().splitlines()
@@ -39,7 +39,7 @@ def place_word(grid, words):
         allowed = length - len(word)
         if dir == 0 or dir == 2:
             if dir == 2: word = word[::-1]
-            while True and placable_count < 99:
+            while placable_count < 99:
                 placable_count += 1
                 row = random.randint(0, allowed)
                 col = random.randint(0, length - 1)
@@ -53,7 +53,7 @@ def place_word(grid, words):
                 placed.append(word)
         elif dir == 1 or dir == 3:
             if dir == 1: word = word[::-1]
-            while True and placable_count < 99:
+            while placable_count < 99:
                 placable_count += 1
                 row = random.randint(0, length - 1)
                 col = random.randint(0, allowed)
