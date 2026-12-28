@@ -2,6 +2,7 @@ from fpdf import FPDF
 import textwrap
 import random
 import string
+import copy
 import anagram
 import cryptogram
 import wordsearch as ws
@@ -106,6 +107,7 @@ def draw_anagram_pdf(num, pdf, part):
     return pdf, answers
 
 def draw_wordsearch_pdf(num, pdf, part):
+    answers_ws = []
     finalgrid = []
     alphabets = string.ascii_uppercase
     grid_size = 16
@@ -127,6 +129,8 @@ def draw_wordsearch_pdf(num, pdf, part):
         wordlist = random.sample(ws.totalwordlist, number)
         finalgrid = ws.make_grid(grid_size)
         placed = ws.place_word(finalgrid, wordlist)
+        answers_ws_one = copy.deepcopy(finalgrid)
+        answers_ws.append(answers_ws_one)
         for r in range(grid_size):
             for c in range(grid_size):
                 if finalgrid[r][c] == ".":
@@ -139,8 +143,9 @@ def draw_wordsearch_pdf(num, pdf, part):
                 pdf.cell(box, box, c, align="C")
             pdf.ln(box)
         pdf.ln(0.5)
-        pdf.set_x(start)
+
         w_start = (pdf.w - (2 * start)) / 3
+        pdf.set_x(start)
         for w in placed:
             pdf.cell(w_start, box, w, align="C")
             if (placed.index(w) + 1) % 3 == 0:
@@ -148,7 +153,7 @@ def draw_wordsearch_pdf(num, pdf, part):
                 pdf.set_x(start)
         if i != num - 1:
             pdf.add_page()
-    answers[f"{part} - Word Search"] = placed
+    answers[f"{part} - Word Search"] = answers_ws
     return pdf, answers
 
 def write_answers(pdf, answers):
@@ -160,13 +165,28 @@ def write_answers(pdf, answers):
     for puzzle, key in answers.items():
         pdf.set_font_size(28)
         pdf.multi_cell(w=0, h=0.3, text=f"{puzzle} Answers", new_x="LMARGIN", new_y="NEXT", align="L")
-        pdf.set_font_size(16)
-        pdf.ln(0.5)
-        for i in range(len(key)):
-            with pdf.unbreakable() as doc:
-                doc.multi_cell(w=0, h=0.3, text=f"{i + 1}: {key[i]}", new_x="LMARGIN", new_y="NEXT", align="L")
-            pdf.ln(0.2)
-        pdf.add_page()
+        pdf.set_font_size(22)
+        pdf.ln(0.25)
+        if "Word Search" in puzzle:
+            for i in range(len(key)):
+                box = 0.4
+                start = (pdf.w - ws.grid_size * box) / 2
+                pdf.set_font_size(28)
+                pdf.multi_cell(w=0, h=0.3, text=f"Puzzle {i + 1}", new_x="LMARGIN", new_y="NEXT", align="C")
+                pdf.ln(0.5)
+                pdf.set_font_size(22)
+                for row in key[i]:
+                    pdf.set_x(start)
+                    for c in row:
+                        pdf.cell(box, box, c, align="C")
+                    pdf.ln(box)
+                pdf.add_page()
+        else:
+            for i in range(len(key)):
+                with pdf.unbreakable() as doc:
+                    doc.multi_cell(w=0, h=0.3, text=f"{i + 1}: {key[i]}", new_x="LMARGIN", new_y="NEXT", align="L")
+                pdf.ln(0.2)
+            pdf.add_page()
 
     pdf.ln(0.5)
     pdf.multi_cell(w=0, h=0.3, text="----- Made by Harshith RS -----", new_x="LMARGIN", new_y="NEXT", align="C")
