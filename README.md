@@ -1,7 +1,10 @@
 # Puzzle Generator
 ### This is a terminal based Puzzle Generator that outputs solvable puzzles in PDF form.
 ### Features:
-- 2 Different puzzle types (Anagram, Cryptogram)
+- 3 Different puzzle types
+    - Anagram
+    - Cryptogram
+    - Word Search
 - Multiple puzzle types in one document (repeatable)
 - Ordered answer key at the end of the file
 ---
