@@ -70,6 +70,8 @@ while True:
     # Excepts
     except KeyError:
         print("Please enter only letters that are allowed!")
+    except IndexError:
+        print("Please don't enter a letter if you don't need any puzzles from it!")
     except ValueError:
         print(f"You have exceeded the maximum count for one of the puzzle types. Please read the limits!")
         print(limits)
