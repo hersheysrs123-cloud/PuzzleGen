@@ -10,12 +10,13 @@ with open("words.txt", "r", encoding="utf-8") as f:
 
 # Quote and Word counts
 quote_count = 421
-word_count = 50
+word_count = 300
 
 # Limits
 limits = f"""Puzzle Limits:
     1) Anagrams: {word_count}
-    2) Cryptograms: {quote_count}"""
+    2) Cryptograms: {quote_count}
+    3) Word Search: {word_count}"""
 
 print(limits)
 print()

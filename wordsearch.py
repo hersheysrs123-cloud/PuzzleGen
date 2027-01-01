@@ -92,6 +92,6 @@ for i in range(1):
         for c in range(grid_size):
             if finalgrid[r][c] == ".":
                 finalgrid[r][c] = random.choice(alphabets)
-    print_grid(finalgrid)
-    print()
-    print(placed)
+    #print_grid(finalgrid)
+    #print()
+    #print(placed)
